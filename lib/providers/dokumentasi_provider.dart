@@ -36,8 +36,18 @@ class DokumentasiProvider extends ChangeNotifier {
     }
   }
 
+  void tambahFoto(FotoDokumentasi foto) {
+    _daftarFoto.insert(0, foto);
+    notifyListeners();
+  }
+
   void hapusFoto(String id) {
     _daftarFoto.removeWhere((foto) => foto.id == id);
+    notifyListeners();
+  }
+
+  void hapusBanyak(Set<String> ids) {
+    _daftarFoto.removeWhere((foto) => ids.contains(foto.id));
     notifyListeners();
   }
 
